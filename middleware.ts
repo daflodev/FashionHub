@@ -1,5 +1,21 @@
-export { auth as middleware } from "@/lib/auth"
+import { NextRequest, NextResponse } from "next/server"
+
+export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  if (pathname === "/admin/login" || !pathname.startsWith("/admin")) {
+    return NextResponse.next()
+  }
+
+  if (!request.cookies.get("access_token")?.value) {
+    const loginUrl = new URL("/admin/login", request.url)
+    loginUrl.searchParams.set("next", pathname)
+    return NextResponse.redirect(loginUrl)
+  }
+
+  return NextResponse.next()
+}
+
 export const config = {
-  // Cambiamos el matcher para excluir TODA la carpeta /api de la protección automática
-  matcher: ["/((?!api|login|_next/static|_next/image|favicon.ico|$).*)"],
+  matcher: ["/admin/:path*"],
 }

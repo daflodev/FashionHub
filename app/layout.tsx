@@ -8,19 +8,19 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "FashionHub | Tu tienda de moda online",
+    default: "FashionHub | Detalles que hacen la diferencia",
     template: "%s | FashionHub" // Esto añade el nombre de la tienda al final de cada página
   },
-  description: "Descubre la última colección de moda, zapatos y accesorios. Envíos gratis en pedidos superiores a $100.",
-  keywords: ["moda", "ropa", "tienda online", "accesorios", "zapatos", "ecommerce"],
+  description: "Descubre accesorios, relojes y detalles especiales. Envíos a toda Colombia.",
+  keywords: ["accesorios", "relojes", "joyería", "regalos", "tienda online", "Colombia"],
   authors: [{ name: "FashionHub Team" }],
   creator: "FashionHub",
   openGraph: {
     type: "website",
-    locale: "es_ES",
+    locale: "es_CO",
     url: "/",
-    title: "FashionHub | Tu tienda de moda online",
-    description: "Descubre la última colección de moda con las mejores ofertas.",
+    title: "FashionHub | Detalles que hacen la diferencia",
+    description: "Descubre accesorios, relojes y detalles especiales.",
     siteName: "FashionHub",
     images: [
       {

@@ -3,19 +3,14 @@ import { ProductClient } from "./ProductClient"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Suspense } from "react"
 import { Metadata } from "next"
+import { productsService } from "@/lib/api/services"
+import { HttpApiError } from "@/lib/api/client"
 async function getProductById(id: string) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-  
   try {
-    const res = await fetch(`${baseUrl}/api/products/${id}`, { 
-      cache: 'no-store' 
-    })
-    
-    if (!res.ok) return null
-    return res.json()
+    return await productsService.getProductBySlug(id)
   } catch (error) {
-    console.error("Error fetching product:", error)
-    return null
+    if (error instanceof HttpApiError && error.statusCode === 404) return null
+    throw error
   }
 }
 

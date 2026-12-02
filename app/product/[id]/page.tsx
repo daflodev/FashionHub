@@ -1,13 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, Heart, Share2, Star, ShoppingCart, Truck, Shield, RotateCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { formatCOP } from "@/lib/currency"
+import { SafeImage } from "@/components/ui/SafeImage"
 
 export default function ProductPage() {
   const [selectedColor, setSelectedColor] = useState(0)
@@ -18,8 +19,8 @@ export default function ProductPage() {
   const product = {
     id: 1,
     name: "Vestido Floral Elegante",
-    price: 89.99,
-    originalPrice: 120.0,
+    price: 359000,
+    originalPrice: 479000,
     description:
       "Hermoso vestido floral perfecto para cualquier ocasión especial. Confeccionado con materiales de alta calidad y un diseño elegante que realza tu figura.",
     images: [
@@ -61,13 +62,13 @@ export default function ProductPage() {
     {
       id: 2,
       name: "Chaqueta Denim Vintage",
-      price: 65.99,
+      price: 269000,
       image: "/placeholder.svg?height=200&width=200",
     },
     {
       id: 3,
       name: "Bolso Cuero Premium",
-      price: 149.99,
+      price: 599000,
       image: "/placeholder.svg?height=200&width=200",
     },
   ]
@@ -102,9 +103,10 @@ export default function ProductPage() {
           {/* Product Images */}
           <div className="space-y-4">
             <div className="aspect-square overflow-hidden rounded-lg bg-white shadow-lg">
-              <Image
+              <SafeImage
                 src={product.images[selectedImage] || "/placeholder.svg"}
                 alt={product.name}
+                fallbackLabel={product.name}
                 width={500}
                 height={500}
                 className="w-full h-full object-cover"
@@ -119,9 +121,10 @@ export default function ProductPage() {
                     selectedImage === index ? "border-purple-500" : "border-gray-200"
                   }`}
                 >
-                  <Image
+                  <SafeImage
                     src={image || "/placeholder.svg"}
                     alt={`${product.name} ${index + 1}`}
+                    fallbackLabel={product.name}
                     width={100}
                     height={100}
                     className="w-full h-full object-cover"
@@ -150,11 +153,11 @@ export default function ProductPage() {
               </div>
               <div className="flex items-center space-x-4 mb-6">
                 <span className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  ${product.price}
+                  {formatCOP(product.price)}
                 </span>
                 {product.originalPrice > product.price && (
                   <>
-                    <span className="text-xl text-gray-500 line-through">${product.originalPrice}</span>
+                    <span className="text-xl text-gray-500 line-through">{formatCOP(product.originalPrice)}</span>
                     <Badge className="bg-red-500 text-white">
                       -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
                     </Badge>
@@ -231,7 +234,7 @@ export default function ProductPage() {
             <div className="space-y-4">
               <Button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-3 text-lg">
                 <ShoppingCart className="h-5 w-5 mr-2" />
-                Agregar al Carrito - ${(product.price * quantity).toFixed(2)}
+                Agregar al Carrito - {formatCOP(product.price * quantity)}
               </Button>
               <Button variant="outline" className="w-full">
                 Comprar Ahora
@@ -334,9 +337,10 @@ export default function ProductPage() {
               >
                 <CardContent className="p-0">
                   <div className="aspect-square overflow-hidden rounded-t-lg">
-                    <Image
+                    <SafeImage
                       src={relatedProduct.image || "/placeholder.svg"}
                       alt={relatedProduct.name}
+                      fallbackLabel={relatedProduct.name}
                       width={200}
                       height={200}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -344,7 +348,7 @@ export default function ProductPage() {
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold mb-2">{relatedProduct.name}</h3>
-                    <p className="text-lg font-bold text-purple-600">${relatedProduct.price}</p>
+                    <p className="text-lg font-bold text-purple-600">{formatCOP(relatedProduct.price)}</p>
                     <Button className="w-full mt-3 bg-gradient-to-r from-purple-500 to-pink-500">Ver Producto</Button>
                   </div>
                 </CardContent>

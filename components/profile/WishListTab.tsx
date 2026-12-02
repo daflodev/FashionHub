@@ -1,39 +1,50 @@
 "use client"
 
-import Image from "next/image"
+"use client"
+
+import { useState } from "react"
+import { SafeImage } from "@/components/ui/SafeImage"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { formatCOP } from "@/lib/currency"
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog"
+import { toast } from "sonner"
 
 const wishlistItems = [
   {
     id: 1,
     name: "Collar Minimalista Plata",
-    price: 45.99,
+    price: 189000,
     image: "/placeholder.svg?height=100&width=100",
     inStock: true,
   },
   {
     id: 2,
     name: "Pantalón Cargo Ejecutivo",
-    price: 75.99,
+    price: 299000,
     image: "/placeholder.svg?height=100&width=100",
     inStock: false,
   },
 ]
 
 export function WishlistTab() {
+  const [items, setItems] = useState(wishlistItems)
+  const [pendingRemoval, setPendingRemoval] = useState<(typeof wishlistItems)[number] | null>(null)
+
   return (
+    <>
     <div className="space-y-6">
       <h2 className="text-xl font-bold text-slate-900 tracking-tight">Lista de Favoritos</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {wishlistItems.map((item) => (
+        {items.map((item) => (
           <Card key={item.id} className="bg-white border-slate-200 shadow-sm rounded-md">
             <CardContent className="p-4 flex items-center space-x-4">
               <div className="bg-slate-50 p-1 rounded-md border border-slate-100">
-                <Image
+                <SafeImage
                   src={item.image || "/placeholder.svg"}
                   alt={item.name}
+                  fallbackLabel={item.name}
                   width={80}
                   height={80}
                   className="rounded-sm object-cover mix-blend-multiply"
@@ -41,7 +52,7 @@ export function WishlistTab() {
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-slate-900 truncate">{item.name}</h3>
-                <p className="text-lg font-bold text-slate-900 mt-1">${item.price}</p>
+                <p className="mt-1 text-lg font-bold text-slate-900">{formatCOP(item.price)}</p>
                 <div className="mt-2">
                   <Badge 
                     variant="outline" 
@@ -55,7 +66,7 @@ export function WishlistTab() {
                 <Button size="sm" disabled={!item.inStock} className="bg-slate-900 text-white hover:bg-slate-800 w-full">
                   Añadir
                 </Button>
-                <Button size="sm" variant="ghost" className="text-red-600 hover:text-red-700 hover:bg-red-50 w-full h-8">
+                <Button size="sm" variant="ghost" onClick={() => setPendingRemoval(item)} className="text-red-600 hover:text-red-700 hover:bg-red-50 w-full h-8">
                   Eliminar
                 </Button>
               </div>
@@ -64,5 +75,21 @@ export function WishlistTab() {
         ))}
       </div>
     </div>
+    <ConfirmDialog
+      open={Boolean(pendingRemoval)}
+      onOpenChange={(open) => { if (!open) setPendingRemoval(null) }}
+      title="Eliminar de favoritos"
+      description={pendingRemoval ? `Se quitará “${pendingRemoval.name}” de esta lista.` : ""}
+      confirmLabel="Eliminar"
+      cancelLabel="Cancelar"
+      variant="destructive"
+      onConfirm={() => {
+        if (!pendingRemoval) return
+        setItems((current) => current.filter((item) => item.id !== pendingRemoval.id))
+        toast.success("Producto eliminado de favoritos")
+        setPendingRemoval(null)
+      }}
+    />
+    </>
   )
 }

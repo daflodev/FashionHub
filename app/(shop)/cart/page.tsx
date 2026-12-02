@@ -8,21 +8,20 @@ import { CartSummary } from "@/components/cart/CartSummary"
 import { Button } from "@/components/ui/button"
 
 export default function CartPage() {
-  const { items } = useCartStore()
-  
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const shipping = subtotal > 100 ? 0 : 15
-  const tax = subtotal * 0.1
-  const total = subtotal + shipping + tax
+  const items = useCartStore((state) => state.items)
+  const subtotal = useCartStore((state) => state.subtotal)
+  const comboDiscount = useCartStore((state) => state.comboDiscount)
+  const shipping = useCartStore((state) => state.shippingCost)
+  const total = useCartStore((state) => state.total)
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12">
-      <div className="bg-white border-b py-8">
+    <div className="min-h-screen bg-[#faf8f4] pb-12">
+      <div className="border-b border-[#eee7dd] bg-[#fcfaf7] py-8">
         <div className="container mx-auto px-4 max-w-[1200px]">
           <Link href="/productos" className="flex items-center text-slate-500 mb-4 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4 mr-2" /> Volver
           </Link>
-          <h1 className="text-3xl font-bold">Carrito de Compras</h1>
+          <h1 className="font-serif text-3xl text-[#3d342a]">Tu carrito</h1>
         </div>
       </div>
 
@@ -34,11 +33,11 @@ export default function CartPage() {
               <Link href="/productos"><Button>Ir a la tienda</Button></Link>
             </div>
           ) : (
-            items.map((item) => <CartItem key={`${item.id}-${item.color}`} item={item} />)
+            items.map((item) => <CartItem key={item.variantId} item={item} />)
           )}
         </div>
         
-        <CartSummary subtotal={subtotal} shipping={shipping} tax={tax} total={total} itemCount={items.length} />
+        <CartSummary subtotal={subtotal} comboDiscount={comboDiscount} shipping={shipping} total={total} itemCount={items.length} />
       </div>
     </div>
   )

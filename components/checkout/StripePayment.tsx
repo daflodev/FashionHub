@@ -3,14 +3,16 @@ import { CreditCard } from "lucide-react"
 import { useStripe, useElements, PaymentElement } from "@stripe/react-stripe-js"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { formatCOP } from "@/lib/currency"
 // 1. Definimos las Props
 interface StripePaymentProps {
   total: number;
+  orderNumber: string;
   onPaymentSuccess: () => void;
 }
 
 // 2. Se las asignamos al componente
-export function StripePayment({ total, onPaymentSuccess }: StripePaymentProps) {
+export function StripePayment({ total, orderNumber, onPaymentSuccess }: StripePaymentProps) {
 
 
   const stripe = useStripe()
@@ -28,7 +30,7 @@ export function StripePayment({ total, onPaymentSuccess }: StripePaymentProps) {
     const { error } = await stripe.confirmPayment({
       elements,
       confirmParams: {
-        return_url: `${window.location.origin}/checkout/success`,
+        return_url: `${window.location.origin}/rastreo?orden=${encodeURIComponent(orderNumber)}`,
       },
       redirect: "if_required",
     })
@@ -62,7 +64,7 @@ export function StripePayment({ total, onPaymentSuccess }: StripePaymentProps) {
             disabled={!stripe || isProcessing}
             className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-6 rounded-lg shadow-sm transition-all"
           >
-            {isProcessing ? "Procesando..." : `Pagar $${total.toFixed(2)}`}
+            {isProcessing ? "Procesando..." : `Pagar ${formatCOP(total)}`}
           </Button>
         </form>
       </CardContent>

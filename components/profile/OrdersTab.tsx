@@ -2,6 +2,7 @@
 
 import { Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { formatCOP } from "@/lib/currency"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 
@@ -10,18 +11,18 @@ const orders = [
     id: "FH-2024-001",
     date: "15 Ene 2024",
     status: "Entregado",
-    total: 245.97,
+    total: 987000,
     items: [
-      { name: "Vestido Floral Elegante", quantity: 2, price: 89.99 },
-      { name: "Chaqueta Denim Vintage", quantity: 1, price: 65.99 },
+      { name: "Vestido Floral Elegante", quantity: 2, price: 359000 },
+      { name: "Chaqueta Denim Vintage", quantity: 1, price: 269000 },
     ],
   },
   {
     id: "FH-2024-002",
     date: "10 Ene 2024",
     status: "En tránsito",
-    total: 149.99,
-    items: [{ name: "Bolso Cuero Premium", quantity: 1, price: 149.99 }],
+    total: 599000,
+    items: [{ name: "Bolso Cuero Premium", quantity: 1, price: 599000 }],
   },
 ]
 
@@ -62,7 +63,7 @@ export function OrdersTab() {
                   <Badge variant="outline" className={getStatusColor(order.status)}>
                     {order.status}
                   </Badge>
-                  <p className="text-lg font-bold text-slate-900">${order.total.toFixed(2)}</p>
+                  <p className="text-lg font-bold text-slate-900">{formatCOP(order.total)}</p>
                 </div>
               </div>
 
@@ -72,7 +73,7 @@ export function OrdersTab() {
                     <span className="text-slate-700">
                       <span className="font-medium text-slate-900">{item.quantity}x</span> {item.name}
                     </span>
-                    <span className="text-slate-900 font-medium">${(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="font-medium text-slate-900">{formatCOP(item.price * item.quantity)}</span>
                   </div>
                 ))}
               </div>

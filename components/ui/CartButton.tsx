@@ -21,7 +21,7 @@ export const CartButton = React.forwardRef<HTMLButtonElement, CartButtonProps>(
         
         {/* Badge del contador */}
         {count > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[10px] font-bold rounded-md px-1.5 h-4 min-w-[1rem] flex items-center justify-center border-[1.5px] border-white shadow-sm pointer-events-none">
+          <span key={count} className="pointer-events-none absolute -right-1.5 -top-1.5 flex h-4 min-w-[1rem] animate-in zoom-in-50 items-center justify-center rounded-full border-[1.5px] border-white bg-[#a1845d] px-1.5 text-[10px] font-bold text-white shadow-sm duration-200">
             {count > 99 ? "99+" : count}
           </span>
         )}

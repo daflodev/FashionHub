@@ -1,21 +1,21 @@
 export const siteConfig = {
   name: "FashionHub",
   shortName: "FH",
-  description: "Elegancia que inspira. Ropa y accesorios modernos para el profesional de hoy.",
+  description: "Piezas especiales, accesorios y detalles para acompañarte todos los días.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://tudominio.com",
   contact: {
     email: "contacto@fashionhub.com",
     phone: "+1234567890",
-    whatsapp: "1234567890", // Solo números para el enlace de la API
-    whatsappMessage: "Hola, estoy interesado en sus productos corporativos.",
-    address: "Torre Empresarial, Piso 12, Madrid, España",
+    whatsapp: "573000000000",
+    whatsappMessage: "Hola, estoy interesado en sus productos.",
+    address: "Colombia",
   },
   links: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",
   },
   currency: {
-    code: "USD",
+    code: "COP",
     symbol: "$",
   },
   features: {

@@ -1,41 +1,68 @@
+"use client"
+
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { Gem, MapPin, MessageCircle, PackageCheck, ShieldCheck } from "lucide-react"
+import { siteConfig } from "@/config/site"
+
+const paymentMethods = ["Nequi", "DaviPlata", "PSE", "Tarjetas", "Contra Entrega"]
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-300 py-16 border-t border-slate-800">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="border-t border-[#e9e0d4] bg-[#f7f3ed] text-[#6f665b]">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
           <div>
-            <h3 className="text-xl font-bold mb-4 tracking-tight text-white">FashionHub</h3>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Tu destino para la moda más actual y accesorios exclusivos. Diseño pensado para profesionales.
+            <Link href="/" className="inline-flex items-center gap-2.5 text-[#3d342a]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ece1d1] text-[#8c704c]">
+                <Gem className="h-4 w-4" />
+              </span>
+              <span className="font-semibold tracking-[0.1em]">{siteConfig.name}</span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-6 text-[#81786d]">
+              {siteConfig.description}
             </p>
           </div>
+
           <div>
-            <h4 className="font-semibold mb-4 text-white">Enlaces Rápidos</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link href="/about" className="hover:text-white transition-colors">Sobre Nosotros</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contacto</Link></li>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#4c4032]">Enlaces rápidos</h2>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li><Link href="/productos" className="transition-colors hover:text-[#8c704c]">Catálogo</Link></li>
+              <li><Link href="/arma-tu-set" className="transition-colors hover:text-[#8c704c]">Arma tu Set</Link></li>
+              <li><Link href="/rastreo" className="transition-colors hover:text-[#8c704c]">Rastreo de pedido</Link></li>
             </ul>
           </div>
+
           <div>
-            <h4 className="font-semibold mb-4 text-white">Categorías</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link href="/vestidos" className="hover:text-white transition-colors">Vestidos</Link></li>
-              <li><Link href="/accesorios" className="hover:text-white transition-colors">Accesorios</Link></li>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#4c4032]">Atención y envíos</h2>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9b7b52]" />Envíos a toda Colombia</li>
+              <li className="flex items-start gap-2"><PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9b7b52]" />Rastrea tu compra en línea</li>
+              <li className="flex items-start gap-2"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9b7b52]" />Asesoría para elegir tu regalo</li>
             </ul>
+            <p className="mt-4 text-xs leading-5 text-[#91877b]">Los tiempos y costos de envío se confirman al finalizar tu pedido.</p>
           </div>
+
           <div>
-            <h4 className="font-semibold mb-4 text-white">Legal</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link href="/terms" className="hover:text-white transition-colors">Términos y Condiciones</Link></li>
-              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacidad</Link></li>
-            </ul>
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#4c4032]">
+              <ShieldCheck className="h-4 w-4 text-[#8c704c]" /> Pagos confiables
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {paymentMethods.map((method) => (
+                <span key={method} className="rounded-full border border-[#e5dacb] bg-white/80 px-3 py-1.5 text-xs font-medium text-[#665847]">
+                  {method}
+                </span>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-5 text-[#91877b]">Tu pedido se confirma con los detalles de pago y entrega disponibles para tu ciudad.</p>
           </div>
         </div>
-        <div className="border-t border-slate-800 mt-12 pt-8 text-center text-slate-500 text-sm">
-          <p>&copy; {new Date().getFullYear()} FashionHub. Todos los derechos reservados.</p>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#e2d8ca] pt-6 text-xs text-[#91877b] sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {siteConfig.name}. Todos los derechos reservados.</p>
+          <div className="flex gap-4">
+            <Link href="/terms" className="hover:text-[#8c704c]">Términos</Link>
+            <Link href="/privacy" className="hover:text-[#8c704c]">Privacidad</Link>
+          </div>
         </div>
       </div>
     </footer>
